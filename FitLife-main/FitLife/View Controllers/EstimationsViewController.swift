@@ -47,8 +47,8 @@ class EstimationsViewController: UIViewController, UIPickerViewDataSource, UIPic
     
     //does calculations
     @IBAction func calculateButton(_ sender: UIButton){
-        let weight = Double(weightTextField.text ?? "")!
-        let height = Double(heightTextField.text ?? "")!
+        let weight = Double(weightTextField.text ?? "") ?? 0
+        let height = Double(heightTextField.text ?? "") ?? 0
         
         
         let activity = activityPicker.selectedRow(inComponent: 0)
@@ -62,9 +62,18 @@ class EstimationsViewController: UIViewController, UIPickerViewDataSource, UIPic
             
             calorieLabel.text = String(Int(calories)) + "Kcal"
             
+            
+            //stores the estimated cals for the goals page
+            let def = UserDefaults.standard
+            def.set(Int(calories), forKey: "estimatedCalories")
+            
         }
         else {
-            calorieLabel.text = "invaild input"
+            let alert = UIAlertController(title: "invalid input", message: "please enter proper data into boxes", preferredStyle: .alert)
+            
+            alert.addAction(UIAlertAction(title: "ok", style: .default))
+            
+            self.present(alert,animated:true)
             
         }
         
