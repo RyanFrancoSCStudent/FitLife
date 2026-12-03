@@ -9,12 +9,27 @@ import UIKit
 
 class ViewController: UIViewController {
 
+    @IBOutlet var caloriesLabel: UILabel!
+    @IBOutlet var proteinLabel: UILabel!
+
+    // Return to Home using unwind segue
+    @IBAction func unwindToHome(_ segue: UIStoryboardSegue) {
+        updateHomeLabels()
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Do any additional setup after loading the view.
+        updateHomeLabels()
     }
 
-    @IBAction func unwindToHome(_ segue: UIStoryboardSegue) {
+    // Update Home nutrition labels
+    func updateHomeLabels() {
+        // Accessing AppDelegate object
+        let mainDelegate = UIApplication.shared.delegate as! AppDelegate
+        // Dispaly
+        mainDelegate.readSelectedFoodsFromDatabase()
+        let totals = mainDelegate.calculateNutritionTotals()
+        caloriesLabel.text = "\(String(format: "%.1f", totals.calories)) Cals"
+        proteinLabel.text = "\(String(format: "%.1f", totals.protein)) g"
     }
 }
-

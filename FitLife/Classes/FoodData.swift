@@ -15,10 +15,7 @@ class FoodData: NSObject {
     var carbs:String?
     var fat:String?
     
-    func initWithData(tId i: Int, tName n: String,
-                      tCalories c: String, tProtein p: String,
-                      tCarbs carb: String, tFat f: String) {
-
+    func initWithData(tId i: Int, tName n: String, tCalories c: String, tProtein p: String, tCarbs carb: String, tFat f: String) {
         id = i
         name = n
         calories = c

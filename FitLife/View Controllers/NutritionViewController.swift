@@ -13,61 +13,30 @@ class NutritionViewController: UIViewController {
     @IBOutlet var carbsLabel: UILabel!
     @IBOutlet var proteinLabel: UILabel!
     @IBOutlet var fatLabel: UILabel!
-
-    // Temporary storage
+    
+    // Temporay storage and accessing AppDelegate object
+    let mainDelegate = UIApplication.shared.delegate as! AppDelegate
     var selectedFoods: [FoodData] = []
+
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        viewNutritionLabel()
     }
+
     
-    // Temporary connection storage
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-
-        print("Prepare segue fired")
-
-        let foodVC = segue.destination as? FoodViewController
-
-        foodVC?.onFoodsSelected = { [weak self] foods in
-            self?.receiveSelectedFoods(foods)
-        }
-    }
-    
-    
-    func receiveSelectedFoods(_ foods: [FoodData]) {
-        selectedFoods = foods
-        print("Received foods: \(selectedFoods.count)")
-
-        for food in selectedFoods {
-            print("Received: \(food.name ?? "N/A")")
-        }
-
-        // Update nutrition labels after receiving the data
-        updateNutritionLabels()
-    }
-    
-    func updateNutritionLabels() {
-
-        let totalCalories = selectedFoods.reduce(0.0) {
-            $0 + (Double($1.calories ?? "0") ?? 0)
-        }
-
-        let totalCarbs = selectedFoods.reduce(0.0) {
-            $0 + (Double($1.carbs ?? "0") ?? 0)
-        }
-
-        let totalProtein = selectedFoods.reduce(0.0) {
-            $0 + (Double($1.protein ?? "0") ?? 0)
-        }
-
-        let totalFat = selectedFoods.reduce(0.0) {
-            $0 + (Double($1.fat ?? "0") ?? 0)
-        }
-
-        caloriesLabel.text = "\(totalCalories) Cals"
-        carbsLabel.text = "\(totalCarbs) g"
-        proteinLabel.text = "\(totalProtein) g"
-        fatLabel.text = "\(totalFat) g"
+    // Update received data to labels
+    func viewNutritionLabel() {
+        // Retrieve and copy selected foods from the database into selectedFoods array
+        mainDelegate.readSelectedFoodsFromDatabase()
+        selectedFoods = mainDelegate.selectedFood
+        
+        // Display
+        print("\n+Nutrition foods received from SQLite: \(selectedFoods.count)\n")
+        let totals = mainDelegate.calculateNutritionTotals()
+        caloriesLabel.text = "\(String(format: "%.1f", totals.calories)) Cals"
+        proteinLabel.text = "\(String(format: "%.1f", totals.protein)) g"
+        carbsLabel.text = "\(String(format: "%.1f", totals.carbs)) g"
+        fatLabel.text = "\(String(format: "%.1f", totals.fat)) g"
     }
 }

@@ -8,7 +8,7 @@
 import UIKit
 
 class FoodCell: UITableViewCell {
-    // step 11 - define 2 labels and an image view for our custom cell
+    // Cell display's
     @IBOutlet var nameLabel : UILabel!
     @IBOutlet var caloriesLabel : UILabel!
     @IBOutlet var foodImageView: UIImageView?
@@ -19,11 +19,8 @@ class FoodCell: UITableViewCell {
         // Initialization code
     }
     
-
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
-
         // Configure the view for the selected state
     }
-
 }
