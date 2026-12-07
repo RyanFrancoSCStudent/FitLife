@@ -6,8 +6,15 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		28296F7630C73AE500AAB9DD /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28296F7530C73AE500AAB9DD /* SwiftUI.framework */; };
+		28296F7930C73AF700AAB9DD /* Charts.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28296F7730C73AEB00AAB9DD /* Charts.framework */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
-		288FF02B30B72EE600DCC185 /* FitLife.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FitLife.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		28296F7530C73AE500AAB9DD /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		28296F7730C73AEB00AAB9DD /* Charts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Charts.framework; path = System/Library/Frameworks/Charts.framework; sourceTree = SDKROOT; };
+		28B5359A30C73F3900FA1B00 /* FitLife.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = FitLife.app; path = "/Users/chicken/FitLife-merge/build/Debug-iphoneos/FitLife.app"; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -36,26 +43,29 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				28296F7630C73AE500AAB9DD /* SwiftUI.framework in Frameworks */,
+				28296F7930C73AF700AAB9DD /* Charts.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		28296F7430C73AE500AAB9DD /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				28296F7730C73AEB00AAB9DD /* Charts.framework */,
+				28296F7530C73AE500AAB9DD /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		288FF02230B72EE600DCC185 = {
 			isa = PBXGroup;
 			children = (
 				288FF02D30B72EE600DCC185 /* FitLife */,
-				288FF02C30B72EE600DCC185 /* Products */,
+				28296F7430C73AE500AAB9DD /* Frameworks */,
 			);
-			sourceTree = "<group>";
-		};
-		288FF02C30B72EE600DCC185 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				288FF02B30B72EE600DCC185 /* FitLife.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -80,7 +90,7 @@
 			packageProductDependencies = (
 			);
 			productName = FitLife;
-			productReference = 288FF02B30B72EE600DCC185 /* FitLife.app */;
+			productReference = 28B5359A30C73F3900FA1B00 /* FitLife.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -108,7 +118,7 @@
 			mainGroup = 288FF02230B72EE600DCC185;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 288FF02C30B72EE600DCC185 /* Products */;
+			productRefGroup = 288FF02230B72EE600DCC185;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
