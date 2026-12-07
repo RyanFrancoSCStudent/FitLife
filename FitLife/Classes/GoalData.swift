@@ -7,7 +7,7 @@
 
 import Foundation
 
-//stores and takes care of users goals.
+//stores and takes care of users goals
 class GoalData{
     
     //stores weekly goal
