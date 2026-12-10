@@ -4,7 +4,10 @@
 //
 //  Created by Nathaniel Abraha on 2026-11-29.
 //
-
+/*
+ Discription:
+ This page retrieves selected foods from the SQLite database and calculates and displays the user's total calories, carbohydrates, protein, and fat.
+ */
 import UIKit
 
 class NutritionViewController: UIViewController {

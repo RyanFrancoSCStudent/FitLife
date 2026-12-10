@@ -4,8 +4,14 @@
 //
 //  Created by Nathaniel Abraha on 2026-11-25.
 //
+/*
+Description:
+ This page displays the user's total calories and protein based on selected foods stored in the SQLite database. It also shares the nutrition totals with WidgetKit to update the FitLife home screen widget.
+ */
+
 
 import UIKit
+import WidgetKit
 
 class ViewController: UIViewController {
 
@@ -31,5 +37,12 @@ class ViewController: UIViewController {
         let totals = mainDelegate.calculateNutritionTotals()
         caloriesLabel.text = "\(String(format: "%.1f", totals.calories)) Cals"
         proteinLabel.text = "\(String(format: "%.1f", totals.protein)) g"
+        
+        // Share nutrition data with WidgetKit
+         let sharedDefaults = UserDefaults(suiteName: "group.FitLife")
+         sharedDefaults?.set(totals.calories, forKey: "calories")
+         sharedDefaults?.set(totals.protein, forKey: "protein")
+         // Refresh widget
+         WidgetCenter.shared.reloadAllTimelines()
     }
 }

@@ -4,7 +4,10 @@
 //
 //  Created by Nathaniel Abraha on 2026-12-02.
 //
-
+/*
+ Description:
+ This page displays available foods from the SQLite database in a table view, allowing users to select foods using switches. Users can view each food's nutritional information, including calories, protein, carbohydrates, and fat, before saving their selected foods to the database.
+ */
 import UIKit
 
 class FoodViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {

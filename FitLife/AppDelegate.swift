@@ -4,6 +4,10 @@
 //
 //  Created by Nathaniel Abraha on 2026-11-25.
 //
+/*
+ Description:
+ This page manages the SQLite database by creating, reading, and inserting food records and selected foods. It also calculates the total calories, protein, carbohydrates, and fat from the selected foods for display throughout the app.
+ */
 
 import UIKit
 import SQLite3

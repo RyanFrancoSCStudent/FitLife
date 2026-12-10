@@ -9,12 +9,42 @@
 /* Begin PBXBuildFile section */
 		28296F7630C73AE500AAB9DD /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28296F7530C73AE500AAB9DD /* SwiftUI.framework */; };
 		28296F7930C73AF700AAB9DD /* Charts.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28296F7730C73AEB00AAB9DD /* Charts.framework */; };
+		28C315DE30C99CEE00AA0E5B /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28C315DD30C99CEE00AA0E5B /* WidgetKit.framework */; };
+		28C315E430C99D3B00AA0E5B /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28C315DD30C99CEE00AA0E5B /* WidgetKit.framework */; };
+		28C315E530C99D3B00AA0E5B /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28296F7530C73AE500AAB9DD /* SwiftUI.framework */; };
+		28C315F630C99D3E00AA0E5B /* FitnessWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 28C315E330C99D3B00AA0E5B /* FitnessWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		28C315F430C99D3E00AA0E5B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 288FF02330B72EE600DCC185 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 28C315E230C99D3B00AA0E5B;
+			remoteInfo = FitnessWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		28C315FB30C99D3E00AA0E5B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				28C315F630C99D3E00AA0E5B /* FitnessWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		280EC57430C7B471002676F7 /* FitLife.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FitLife.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		28296F7530C73AE500AAB9DD /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		28296F7730C73AEB00AAB9DD /* Charts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Charts.framework; path = System/Library/Frameworks/Charts.framework; sourceTree = SDKROOT; };
-		28B5359A30C73F3900FA1B00 /* FitLife.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = FitLife.app; path = "/Users/chicken/FitLife-merge/build/Debug-iphoneos/FitLife.app"; sourceTree = "<absolute>"; };
+		28C315DD30C99CEE00AA0E5B /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		28C315E330C99D3B00AA0E5B /* FitnessWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FitnessWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -24,6 +54,13 @@
 				Info.plist,
 			);
 			target = 288FF02A30B72EE600DCC185 /* FitLife */;
+		};
+		28C315FA30C99D3E00AA0E5B /* Exceptions for "FitnessWidget" folder in "FitnessWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 28C315E230C99D3B00AA0E5B /* FitnessWidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -36,6 +73,14 @@
 			path = FitLife;
 			sourceTree = "<group>";
 		};
+		28C315E630C99D3B00AA0E5B /* FitnessWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				28C315FA30C99D3E00AA0E5B /* Exceptions for "FitnessWidget" folder in "FitnessWidgetExtension" target */,
+			);
+			path = FitnessWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -45,6 +90,16 @@
 			files = (
 				28296F7630C73AE500AAB9DD /* SwiftUI.framework in Frameworks */,
 				28296F7930C73AF700AAB9DD /* Charts.framework in Frameworks */,
+				28C315DE30C99CEE00AA0E5B /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		28C315E030C99D3B00AA0E5B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				28C315E530C99D3B00AA0E5B /* SwiftUI.framework in Frameworks */,
+				28C315E430C99D3B00AA0E5B /* WidgetKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -54,6 +109,7 @@
 		28296F7430C73AE500AAB9DD /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				28C315DD30C99CEE00AA0E5B /* WidgetKit.framework */,
 				28296F7730C73AEB00AAB9DD /* Charts.framework */,
 				28296F7530C73AE500AAB9DD /* SwiftUI.framework */,
 			);
@@ -64,7 +120,10 @@
 			isa = PBXGroup;
 			children = (
 				288FF02D30B72EE600DCC185 /* FitLife */,
+				28C315E630C99D3B00AA0E5B /* FitnessWidget */,
 				28296F7430C73AE500AAB9DD /* Frameworks */,
+				280EC57430C7B471002676F7 /* FitLife.app */,
+				28C315E330C99D3B00AA0E5B /* FitnessWidgetExtension.appex */,
 			);
 			sourceTree = "<group>";
 		};
@@ -78,10 +137,12 @@
 				288FF02730B72EE600DCC185 /* Sources */,
 				288FF02830B72EE600DCC185 /* Frameworks */,
 				288FF02930B72EE600DCC185 /* Resources */,
+				28C315FB30C99D3E00AA0E5B /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				28C315F530C99D3E00AA0E5B /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				288FF02D30B72EE600DCC185 /* FitLife */,
@@ -90,8 +151,30 @@
 			packageProductDependencies = (
 			);
 			productName = FitLife;
-			productReference = 28B5359A30C73F3900FA1B00 /* FitLife.app */;
+			productReference = 280EC57430C7B471002676F7 /* FitLife.app */;
 			productType = "com.apple.product-type.application";
+		};
+		28C315E230C99D3B00AA0E5B /* FitnessWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 28C315F730C99D3E00AA0E5B /* Build configuration list for PBXNativeTarget "FitnessWidgetExtension" */;
+			buildPhases = (
+				28C315DF30C99D3B00AA0E5B /* Sources */,
+				28C315E030C99D3B00AA0E5B /* Frameworks */,
+				28C315E130C99D3B00AA0E5B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				28C315E630C99D3B00AA0E5B /* FitnessWidget */,
+			);
+			name = FitnessWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = FitnessWidgetExtension;
+			productReference = 28C315E330C99D3B00AA0E5B /* FitnessWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -104,6 +187,9 @@
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
 					288FF02A30B72EE600DCC185 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					28C315E230C99D3B00AA0E5B = {
 						CreatedOnToolsVersion = 26.6;
 					};
 				};
@@ -123,12 +209,20 @@
 			projectRoot = "";
 			targets = (
 				288FF02A30B72EE600DCC185 /* FitLife */,
+				28C315E230C99D3B00AA0E5B /* FitnessWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		288FF02930B72EE600DCC185 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		28C315E130C99D3B00AA0E5B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -145,7 +239,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		28C315DF30C99D3B00AA0E5B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		28C315F530C99D3E00AA0E5B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 28C315E230C99D3B00AA0E5B /* FitnessWidgetExtension */;
+			targetProxy = 28C315F430C99D3E00AA0E5B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		288FF03F30B72EE900DCC185 /* Debug */ = {
@@ -329,6 +438,68 @@
 			};
 			name = Release;
 		};
+		28C315F830C99D3E00AA0E5B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = FitnessWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FitnessWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FitnessWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.prog39856.FitLife.FitnessWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		28C315F930C99D3E00AA0E5B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = FitnessWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FitnessWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FitnessWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.prog39856.FitLife.FitnessWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -346,6 +517,15 @@
 			buildConfigurations = (
 				288FF03F30B72EE900DCC185 /* Debug */,
 				288FF04030B72EE900DCC185 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		28C315F730C99D3E00AA0E5B /* Build configuration list for PBXNativeTarget "FitnessWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				28C315F830C99D3E00AA0E5B /* Debug */,
+				28C315F930C99D3E00AA0E5B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
