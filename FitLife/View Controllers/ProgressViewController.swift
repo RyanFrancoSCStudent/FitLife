@@ -15,15 +15,15 @@ class ProgressViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // random caloire caount
-        let mainDelegate = UIApplication.shared.delegate as! AppDelegate
-        mainDelegate.readDailyCaloriesFromDatabase()
-        let calories = mainDelegate.dailyCalories
+        // caloire count from database
+        let progress = ProgressData()
+        progress.loadData()
+        let calories = progress.calories
 
         // bar for each
         var entries: [BarChartDataEntry] = []
         for i in 0..<calories.count {
-            let bar = BarChartDataEntry(x: Double(i), y: calories[i])
+            let bar = BarChartDataEntry(x: Double(i), y: calories[i] as! Double)
             entries.append(bar)
         }
 
@@ -34,7 +34,11 @@ class ProgressViewController: UIViewController {
         chartView.rightAxis.enabled = false
         chartView.xAxis.labelPosition = .bottom
         chartView.xAxis.granularity = 1
-        chartView.xAxis.valueFormatter = IndexAxisValueFormatter(values: mainDelegate.dailyDates)
+        var labels: [String] = []
+        for d in progress.dates {
+            labels.append(d as! String)
+        }
+        chartView.xAxis.valueFormatter = IndexAxisValueFormatter(values: labels)
         
         // goal line from the Goals page
         let goalData = GoalData()
@@ -44,8 +48,9 @@ class ProgressViewController: UIViewController {
         // find the tallest value so the goal line fits on the chart
         var top = goal
         for c in calories {
-            if c > top {
-                top = c
+            let value = c as! Double
+            if value > top {
+                top = value
             }
         }
         chartView.leftAxis.axisMaximum = top * 1.2

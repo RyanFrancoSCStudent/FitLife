@@ -14,7 +14,6 @@ class ProfileViewController: UIViewController {
     @IBOutlet var heightField: UITextField!
     @IBOutlet var weightField: UITextField!
     @IBOutlet var goalsLabel: UILabel!
-    let profileKeys: NSArray = ["profileName", "profileAge", "profileHeight", "profileWeight"]
     
     // save button for profile info
     @IBAction func saveProfile(_ sender: UIButton) {
@@ -27,11 +26,12 @@ class ProfileViewController: UIViewController {
             self.present(alert, animated: true)
         }
         else {
-            let def = UserDefaults.standard
-            let values: NSArray = [name, ageField.text ?? "", heightField.text ?? "", weightField.text ?? ""]
-            for i in 0..<profileKeys.count {
-                def.set(values[i], forKey: profileKeys[i] as! String)
-            }
+            let profile = ProfileData()
+            profile.name = name
+            profile.age = ageField.text ?? ""
+            profile.height = heightField.text ?? ""
+            profile.weight = weightField.text ?? ""
+            profile.saveData()
             
             // hide the keyboard
             nameField.resignFirstResponder()
@@ -49,11 +49,13 @@ class ProfileViewController: UIViewController {
         super.viewDidLoad()
 
         // show the saved profile
-        let def = UserDefaults.standard
+        let profile = ProfileData()
+        profile.loadData()
         let fields: NSArray = [nameField!, ageField!, heightField!, weightField!]
-        for i in 0..<profileKeys.count {
+        let values: NSArray = [profile.name, profile.age, profile.height, profile.weight]
+        for i in 0..<fields.count {
             let box = fields[i] as! UITextField
-            box.text = def.object(forKey: profileKeys[i] as! String) as? String
+            box.text = values[i] as? String
         }
 
         // show the goals from the goals page
