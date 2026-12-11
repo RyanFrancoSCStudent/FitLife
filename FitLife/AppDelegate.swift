@@ -4,10 +4,6 @@
 //
 //  Created by Nathaniel Abraha on 2026-11-25.
 //
-/*
- Description:
- This page manages the SQLite database by creating, reading, and inserting food records and selected foods. It also calculates the total calories, protein, carbohydrates, and fat from the selected foods for display throughout the app.
- */
 
 import UIKit
 import SQLite3
@@ -23,6 +19,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     // Store foods & selected foods from database
     var food: [FoodData] = []
     var selectedFood: [FoodData] = []
+    
+    // calories/day for the progress page
+    var dailyDates: [String] = []
+    var dailyCalories: [Double] = []
 
     
     
@@ -291,6 +291,43 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
 
+    // read the last 7 days of calories
+    func readDailyCaloriesFromDatabase() {
+
+        dailyDates.removeAll()
+        dailyCalories.removeAll()
+        var db: OpaquePointer? = nil
+
+        if sqlite3_open(self.databasePath, &db) == SQLITE_OK {
+            var queryStatement: OpaquePointer? = nil
+            let queryStatementString: String =
+            """
+            SELECT date(SelectedFoods.DateAdded), SUM(Foods.Calories)
+            FROM SelectedFoods
+            INNER JOIN Foods ON SelectedFoods.FoodId = Foods.Id
+            GROUP BY date(SelectedFoods.DateAdded)
+            ORDER BY date(SelectedFoods.DateAdded) DESC
+            LIMIT 7
+            """
+
+            if sqlite3_prepare_v2(db, queryStatementString, -1, &queryStatement, nil) == SQLITE_OK {
+                while sqlite3_step(queryStatement) == SQLITE_ROW {
+                    let day = String(cString: sqlite3_column_text(queryStatement, 0)!)
+                    let total = String(cString: sqlite3_column_text(queryStatement, 1)!)
+
+                    // newest day comes first, so insert at the front to get oldest first
+                    dailyDates.insert(day, at: 0)
+                    dailyCalories.insert(Double(total) ?? 0, at: 0)
+                }
+                sqlite3_finalize(queryStatement)
+            } else {
+                print("Daily calories SELECT could not be prepared.")
+            }
+            sqlite3_close(db)
+        } else {
+            print("Unable to open database.")
+        }
+    }
     
     // Total Calculation function
     func calculateNutritionTotals() -> (calories: Double, protein: Double, carbs: Double, fat: Double) {
