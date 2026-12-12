@@ -9,28 +9,27 @@ import Foundation
 //class does calculation for calries
 class CalorieCalulate{
     
-    //passes the text field data
-    func calculateCalories(weight:Double, height: Double, activity:Int) -> Double{
-        
-        
-        
-        if weight > 0 && height > 0 {
-            
-            var multiplier = 1.2
-            
-            //changes based on the level of activity
-            if activity == 1 {
-                multiplier = 1.375
-            } else if activity == 2 {
-                multiplier = 1.55
-            } else if activity == 3 {
-                multiplier = 1.725
-            } else if activity == 4 {
-                multiplier = 1.9
-            }
-            
-            return (10 * weight + 6.2 * height) * multiplier
-        }
-        return 0 
-    }
+    //Stores the multipliers for each activity level
+       var activityMultipliers: NSDictionary =
+    [
+           0: 1.2,
+           1: 1.375,
+           2: 1.55,
+           3: 1.725,
+           4: 1.9
+       ]
+
+       //passes the text field data
+       func calculateCalories(weight: Double, height: Double, activity: Int) -> Double {
+
+           if weight > 0 && height > 0 {
+
+               //gets the multiplier based onb the activity level
+               let multiplier = activityMultipliers[activity]  as? Double ?? 1.2
+
+               return (10 * weight + 6.2 * height) * multiplier
+           }
+
+           return 0
+       }
 }

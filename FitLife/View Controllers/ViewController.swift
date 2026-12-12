@@ -13,8 +13,9 @@ Description:
 import UIKit
 import WidgetKit
 
-class ViewController: UIViewController {
+class ViewController: UIViewController, UITabBarDelegate {
 
+    @IBOutlet var tabBar: UITabBar!
     @IBOutlet var caloriesLabel: UILabel!
     @IBOutlet var proteinLabel: UILabel!
 
@@ -25,8 +26,29 @@ class ViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        tabBar.delegate = self
         updateHomeLabels()
     }
+    
+    
+    //opens the selected page from the tab bar
+    func tabBar(_ tabBar: UITabBar, didSelect item: UITabBarItem) {
+
+        if item.tag == 0
+        {
+            performSegue(withIdentifier: "showSettings", sender: self)
+        }
+        else if item.tag == 1
+                    
+        {
+            performSegue(withIdentifier: "showProfile", sender: self)
+        }
+
+        tabBar.selectedItem = nil
+        
+}
+    
 
     // Update Home nutrition labels
     func updateHomeLabels() {
