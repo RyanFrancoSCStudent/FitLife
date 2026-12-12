@@ -7,14 +7,19 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		4DE17A1D30BFD1B1000AB90D /* Charts.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4DE17A1C30BFD1B1000AB90D /* Charts.framework */; };
-		4DE17A1F30BFD468000AB90D /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4DE17A1E30BFD468000AB90D /* SwiftUI.framework */; };
+		28296F7630C73AE500AAB9DD /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28296F7530C73AE500AAB9DD /* SwiftUI.framework */; };
+		28296F7930C73AF700AAB9DD /* Charts.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28296F7730C73AEB00AAB9DD /* Charts.framework */; };
+		4D7C744030CC9EA500EAA1AF /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4D7C743F30CC9EA500EAA1AF /* WebKit.framework */; };
+		4D7C744230CC9EBB00EAA1AF /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4D7C744130CC9EBB00EAA1AF /* AVFoundation.framework */; };
+		FE008BAB30C9E98A00DE684A /* DGCharts in Frameworks */ = {isa = PBXBuildFile; productRef = FE008BAA30C9E98A00DE684A /* DGCharts */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		288FF02B30B72EE600DCC185 /* FitLife.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FitLife.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		4DE17A1C30BFD1B1000AB90D /* Charts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Charts.framework; path = System/Library/Frameworks/Charts.framework; sourceTree = SDKROOT; };
-		4DE17A1E30BFD468000AB90D /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		28296F7530C73AE500AAB9DD /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		28296F7730C73AEB00AAB9DD /* Charts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Charts.framework; path = System/Library/Frameworks/Charts.framework; sourceTree = SDKROOT; };
+		28B5359A30C73F3900FA1B00 /* FitLife.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FitLife.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D7C743F30CC9EA500EAA1AF /* WebKit.framework */ = {isa = PBXFileReference; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		4D7C744130CC9EBB00EAA1AF /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -43,38 +48,35 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4DE17A1F30BFD468000AB90D /* SwiftUI.framework in Frameworks */,
-				4DE17A1D30BFD1B1000AB90D /* Charts.framework in Frameworks */,
+				28296F7630C73AE500AAB9DD /* SwiftUI.framework in Frameworks */,
+				FE008BAB30C9E98A00DE684A /* DGCharts in Frameworks */,
+				4D7C744230CC9EBB00EAA1AF /* AVFoundation.framework in Frameworks */,
+				4D7C744030CC9EA500EAA1AF /* WebKit.framework in Frameworks */,
+				28296F7930C73AF700AAB9DD /* Charts.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		28296F7430C73AE500AAB9DD /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				4D7C744130CC9EBB00EAA1AF /* AVFoundation.framework */,
+				4D7C743F30CC9EA500EAA1AF /* WebKit.framework */,
+				28296F7730C73AEB00AAB9DD /* Charts.framework */,
+				28296F7530C73AE500AAB9DD /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		288FF02230B72EE600DCC185 = {
 			isa = PBXGroup;
 			children = (
 				288FF02D30B72EE600DCC185 /* FitLife */,
-				4DE17A1B30BFD1B1000AB90D /* Frameworks */,
-				288FF02C30B72EE600DCC185 /* Products */,
+				28296F7430C73AE500AAB9DD /* Frameworks */,
+				28B5359A30C73F3900FA1B00 /* FitLife.app */,
 			);
-			sourceTree = "<group>";
-		};
-		288FF02C30B72EE600DCC185 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				288FF02B30B72EE600DCC185 /* FitLife.app */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		4DE17A1B30BFD1B1000AB90D /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				4DE17A1E30BFD468000AB90D /* SwiftUI.framework */,
-				4DE17A1C30BFD1B1000AB90D /* Charts.framework */,
-			);
-			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -97,9 +99,10 @@
 			);
 			name = FitLife;
 			packageProductDependencies = (
+				FE008BAA30C9E98A00DE684A /* DGCharts */,
 			);
 			productName = FitLife;
-			productReference = 288FF02B30B72EE600DCC185 /* FitLife.app */;
+			productReference = 28B5359A30C73F3900FA1B00 /* FitLife.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -110,7 +113,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2660;
-				LastUpgradeCheck = 2720;
+				LastUpgradeCheck = 2660;
 				TargetAttributes = {
 					288FF02A30B72EE600DCC185 = {
 						CreatedOnToolsVersion = 26.6;
@@ -126,8 +129,11 @@
 			);
 			mainGroup = 288FF02230B72EE600DCC185;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				FE008BA930C9E98A00DE684A /* XCRemoteSwiftPackageReference "Charts" */,
+			);
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 288FF02C30B72EE600DCC185 /* Products */;
+			productRefGroup = 288FF02230B72EE600DCC185;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -277,7 +283,6 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -334,7 +339,6 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -362,6 +366,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		FE008BA930C9E98A00DE684A /* XCRemoteSwiftPackageReference "Charts" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ChartsOrg/Charts";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		FE008BAA30C9E98A00DE684A /* DGCharts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FE008BA930C9E98A00DE684A /* XCRemoteSwiftPackageReference "Charts" */;
+			productName = DGCharts;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 288FF02330B72EE600DCC185 /* Project object */;
 }
