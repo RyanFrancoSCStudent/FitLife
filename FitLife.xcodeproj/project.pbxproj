@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		28296F7630C73AE500AAB9DD /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28296F7530C73AE500AAB9DD /* SwiftUI.framework */; };
 		28296F7930C73AF700AAB9DD /* Charts.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28296F7730C73AEB00AAB9DD /* Charts.framework */; };
+		4D98911930CCE41B00B49621 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4D98911830CCE41B00B49621 /* AVFoundation.framework */; };
+		4D98911B30CCE42000B49621 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4D98911A30CCE42000B49621 /* WebKit.framework */; };
 		FE008BAB30C9E98A00DE684A /* DGCharts in Frameworks */ = {isa = PBXBuildFile; productRef = FE008BAA30C9E98A00DE684A /* DGCharts */; };
 /* End PBXBuildFile section */
 
@@ -16,6 +18,8 @@
 		28296F7530C73AE500AAB9DD /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		28296F7730C73AEB00AAB9DD /* Charts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Charts.framework; path = System/Library/Frameworks/Charts.framework; sourceTree = SDKROOT; };
 		28B5359A30C73F3900FA1B00 /* FitLife.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FitLife.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D98911830CCE41B00B49621 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		4D98911A30CCE42000B49621 /* WebKit.framework */ = {isa = PBXFileReference; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -44,6 +48,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4D98911B30CCE42000B49621 /* WebKit.framework in Frameworks */,
+				4D98911930CCE41B00B49621 /* AVFoundation.framework in Frameworks */,
 				28296F7630C73AE500AAB9DD /* SwiftUI.framework in Frameworks */,
 				FE008BAB30C9E98A00DE684A /* DGCharts in Frameworks */,
 				28296F7930C73AF700AAB9DD /* Charts.framework in Frameworks */,
@@ -56,6 +62,8 @@
 		28296F7430C73AE500AAB9DD /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				4D98911A30CCE42000B49621 /* WebKit.framework */,
+				4D98911830CCE41B00B49621 /* AVFoundation.framework */,
 				28296F7730C73AEB00AAB9DD /* Charts.framework */,
 				28296F7530C73AE500AAB9DD /* SwiftUI.framework */,
 			);

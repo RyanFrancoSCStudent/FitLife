@@ -7,8 +7,9 @@
 
 import UIKit
 import SwiftUI
+import AVFoundation
 
-//goals page and user goal pickers
+//goals page and user goal pickers with sound
 class GoalsViewController: UIViewController, UIPickerViewDataSource, UIPickerViewDelegate{
     
     //stores calorie input
@@ -37,10 +38,32 @@ class GoalsViewController: UIViewController, UIPickerViewDataSource, UIPickerVie
     //stores the chart controller
     var chartController: UIHostingController<CalChart>?
     
+    
+    //stores audio plater for the confirmation sound
+    var audPlayer: AVAudioPlayer? 
+    
     //returns number of picker components
     func numberOfComponents(in pickerView: UIPickerView) -> Int {
         return 1
         
+    }
+    
+    //plays the sound confirmation when the goal is saved
+    func playSound(){
+        let soundURL = Bundle.main.path(forResource: "pokemon-advance-ding", ofType: "mp3" )
+        let url = URL(fileURLWithPath: soundURL!)
+
+        
+           audPlayer = try! AVAudioPlayer.init(contentsOf: url )
+        
+           audPlayer?.currentTime = 0
+        
+           audPlayer?.volume = 0.5
+          
+        audPlayer?.numberOfLoops = 0
+           
+        
+        audPlayer?.play()
     }
     
     //returns number of goals for each picker
@@ -93,6 +116,9 @@ class GoalsViewController: UIViewController, UIPickerViewDataSource, UIPickerVie
             
             goalData.saveData()
             displayTheChart()
+            
+            //plays sound when saved
+            playSound()
             
             
             
